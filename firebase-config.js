@@ -1,7 +1,3 @@
-// firebase-config.js
-// Cole aqui os dados do seu aplicativo Web gerados no Console do Firebase
-// (Configurações do projeto -> Seus aplicativos -> SDK setup and configuration).
-// Você preenche este arquivo UMA ÚNICA VEZ.
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCHFElhk_dXy_S0jaR7QgUGppR-VJYZtAU",
