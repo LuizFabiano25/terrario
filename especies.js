@@ -1,5 +1,3 @@
-// especies.js - Catálogo das 26 espécies e 27 campos de configuração (v3)
-// Sincronizado 1:1 com 01_Firmware_ESP32/especies.h e terrario_esp32_v3.ino
 
 const CAMPOS_CFG = [
   {
