@@ -1,4 +1,4 @@
-// sw.js - Service Worker PWA Meu Terrário v3
+
 const CACHE_NAME = 'terrario-v3-shell-1';
 const ASSETS = [
   './',
