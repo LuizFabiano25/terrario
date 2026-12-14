@@ -33,7 +33,7 @@ const AL = [
 ];
 
 const ESP_OFFLINE_MS = 35000;
-const NOTIF_PREF_KEY = 'terrario_notif_pref_v3';
+const NOTIF_PREF_KEY = 'terrario_notif_pref';
 
 // ===================== ESTADO DA APLICAÇÃO =====================
 let auth = null, db = null;
