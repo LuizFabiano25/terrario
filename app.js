@@ -143,7 +143,7 @@ async function ativarNotificacoes() {
     salvarPrefNotif(res === 'granted' ? 'sim' : 'nao');
     atualizarUiNotif();
     if (res === 'granted') {
-      dispararNotif('🌿 Meu Terrário v3', 'Notificações de alerta ativadas com sucesso!', 'terrario-boas-vindas');
+      dispararNotif('🌿 Meu Terrário', 'Notificações de alerta ativadas com sucesso!', 'terrario-boas-vindas');
     }
   } catch (_) {
     atualizarUiNotif();
@@ -695,7 +695,7 @@ function initApp() {
   $('btnNotifNao').onclick = () => { salvarPrefNotif('nao'); atualizarUiNotif(); };
   $('btnNotifPill').onclick = () => {
     if (Notification.permission === 'granted') {
-      dispararNotif('🌿 Teste de Alerta', 'As notificações do Meu Terrário v3 estão funcionando!', 'terrario-teste');
+      dispararNotif('🌿 Teste de Alerta', 'As notificações do Meu Terrário estão funcionando!', 'terrario-teste');
     } else if (Notification.permission === 'denied') {
       alert('As notificações estão bloqueadas nas configurações do navegador para este site.');
     } else {
