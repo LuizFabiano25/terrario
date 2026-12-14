@@ -1,5 +1,3 @@
-// firebase-config.js
-// Credenciais do aplicativo Web do Firebase (preservadas da configuração do projeto).
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCHFElhk_dXy_S0jaR7QgUGppR-VJYZtAU",
