@@ -1,6 +1,6 @@
 {
-  "name": "Meu Terrário v3",
-  "short_name": "Terrário v3",
+  "name": "Meu Terrário",
+  "short_name": "Terrário",
   "description": "Controle remoto v3 do terrário ESP32: 2x DHT22, sonda DS18B20, ciclo Dia/Noite NTP, cooler e 5 relés.",
   "start_url": "./",
   "display": "standalone",
