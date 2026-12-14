@@ -1,4 +1,3 @@
-// app.js - Lógica completa do PWA Terrário v3 (Firebase Auth + Realtime DB)
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
