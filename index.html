@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2f6f4e">
+<title>Terrário Automatizado</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header class="hero"><div class="hero-in">
+  <div class="logo">🌿</div>
+  <div class="hero-txt">
+    <h1>Terrário Automatizado</h1>
+    <p id="sub">Acesso remoto seguro</p>
+  </div>
+  <button type="button" class="btn-sair hidden" id="btnSair">Sair</button>
+</div>
+<svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C150 34 300 0 450 14S750 30 900 12 1100 4 1200 14V30H0Z"/></svg>
+</header>
+
+<main class="wrap main" id="telaAuth">
+  <section class="card">
+    <div class="tabs">
+      <button type="button" class="tab on" id="tabLogin">Entrar</button>
+      <button type="button" class="tab" id="tabCriar">Criar conta</button>
+    </div>
+
+    <form id="formAuth" autocomplete="on">
+      <label for="authEmail">E-mail</label>
+      <input type="email" id="authEmail" required autocomplete="email" placeholder="seuemail@exemplo.com">
+
+      <label for="authSenha">Senha (mínimo 6 caracteres)</label>
+      <input type="password" id="authSenha" required minlength="6" autocomplete="current-password">
+
+      <div id="wrapConfirma" class="hidden">
+        <label for="authConfirma">Confirmar senha</label>
+        <input type="password" id="authConfirma" minlength="6" autocomplete="new-password">
+      </div>
+
+      <label class="chk"><input type="checkbox" id="verSenha"> Mostrar senha</label>
+
+      <button type="submit" class="b" id="btnAuth">Entrar no painel</button>
+    </form>
+
+    <button type="button" class="link-btn" id="btnReset">Esqueci minha senha</button>
+    <p id="auth-msg"></p>
+  </section>
+
+  <section class="card">
+    <h2>Como funciona</h2>
+    <p class="mut" style="margin:0">Cada conta controla exclusivamente o seu próprio terrário:</p>
+    <ol class="passos">
+      <li>Clique em <b>Criar conta</b> acima e cadastre seu e-mail e senha.</li>
+      <li>No primeiro uso do aparelho, conecte seu celular na rede Wi-Fi <b>Terrario-XXXX</b>.</li>
+      <li>Informe o seu Wi-Fi de casa e o <b>mesmo e-mail e senha</b> desta conta para vincular o aparelho.</li>
+    </ol>
+  </section>
+</main>
+
+<main class="wrap main hidden" id="telaPainel">
+  <section class="card notif-card hidden" id="cardNotifPrompt" role="region" aria-label="Permissão de notificações">
+    <div class="notif-row">
+      <div class="notif-ico">🔔</div>
+      <div class="notif-body">
+        <p class="notif-title">Gostaria de receber notificações de alerta do estado do terrário?</p>
+        <p class="notif-desc">Receba avisos imediatos se a temperatura sair do ideal, o Sensor de Subsolo esquentar demais, faltar água ou ocorrer falha em algum sensor.</p>
+        <div class="notif-btns">
+          <button type="button" class="b" id="btnNotifSim">Sim</button>
+          <button type="button" class="b sec" id="btnNotifNao">Não</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="status-bar">
+      <span><i class="dot-live off" id="dotLive"></i><span id="statusEsp">Aguardando dados do terrário…</span></span>
+      <div class="status-right">
+        <button type="button" class="notif-pill hidden" id="btnNotifPill" title="Configurar ou testar notificações de alerta"></button>
+        <span class="mut" id="userBadge"></span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Agora no terrário</h2>
+      <span class="ciclo-pill" id="cicloPill">🕒 Relógio…</span>
+    </div>
+
+    <div class="gauges">
+      <div class="g"><div class="rot" id="trot">🌡️ Temp. Quente</div>
+        <div class="val"><span id="tv">--</span><small>°C</small></div>
+        <div class="est" id="te">&nbsp;</div>
+        <div class="meter" id="tm"><i class="dot" id="td" style="left:50%"></i></div>
+        <div class="meta" id="tt"><span></span><span></span><span></span></div></div>
+      <div class="g"><div class="rot" id="urot">💧 Umidade média</div>
+        <div class="val"><span id="uv">--</span><small>%</small></div>
+        <div class="est" id="ue">&nbsp;</div>
+        <div class="meter" id="um"><i class="dot" id="ud" style="left:50%"></i></div>
+        <div class="meta" id="ut"><span></span><span></span><span></span></div></div>
+    </div>
+
+    <div class="sensores" id="sensores"></div>
+    <div class="chips" id="chips"></div>
+    <div id="als"></div>
+    <p class="mut" id="rodape" style="margin:12px 0 0"></p>
+  </section>
+
+  <section class="card">
+    <h2>Animal e Controles</h2>
+    <button class="pick" id="pick" type="button">
+      <span class="em" id="pem">🐾</span>
+      <span class="tx"><b id="pnome">Carregando…</b><span class="s" id="psub"></span></span>
+      <span class="go">Trocar ›</span>
+    </button>
+    <div class="ficha" id="ficha"></div>
+    <div class="note" id="note"><span>💡</span><span id="aviso"></span></div>
+    <p class="src" id="fontes"></p>
+    <div id="campos"></div>
+    <button class="b" id="aplicar" type="button">Aplicar no terrário</button>
+    <button class="b sec" id="padrao" type="button">Voltar ao padrão deste animal</button>
+    <p id="msg"></p>
+  </section>
+
+  <section class="card">
+    <h2>Vincular aparelho</h2>
+    <p class="mut" style="margin:0">Para conectar o aparelho nesta conta, abra a configuração local dele (<b>http://192.168.4.1</b> no modo inicial ou <b>http://IP-DO-APARELHO/wifi</b>) e informe o e-mail <b id="emailVincular"></b> e sua senha.</p>
+  </section>
+
+  <p class="src">Valores iniciais baseados no Merck Veterinary Manual, Reptile Keeper, Peqaboo, FrogPets e Exotic Feeders. São pontos de partida: confirme com um veterinário de exóticos ou com o criador do seu animal.</p>
+</main>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="pn" role="dialog" aria-label="Escolher animal">
+    <div class="grab"></div>
+    <input type="search" id="busca" placeholder="Buscar animal…" autocomplete="off" autocapitalize="none">
+    <div class="cats" id="cats"></div>
+    <div class="lista" id="lista"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="especies.js"></script>
+<script src="app.js"></script>
+</body></html>
