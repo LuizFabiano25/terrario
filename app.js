@@ -478,7 +478,7 @@ function desenha() {
     const distTxt = E.nivelDistCm != null ? ('Distância: ' + Number(E.nivelDistCm).toFixed(1).replace('.', ',') + ' cm · ') : '';
     tSub = distTxt + (E.bomba ? 'Borrifando agora' : 'Mínimo seguro: 10%');
   } else if (nOk === false) {
-    tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Confira o US-100 nos pinos 32 e 35';
+tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Verifique o sensor de nível — bomba bloqueada';
   } else if (E.reservatorio !== false) {
     tCls = 'ok'; tAlt = 75; tEst = 'Nível ok'; tEstCls = 'ok';
   }
