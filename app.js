@@ -45,6 +45,7 @@ const NOTIF_MAX_DIA = 8;
 let auth = null, db = null;
 let usuarioAtual = null;
 let refEstado = null;
+let refOffset = null;
 let E = null;
 let SEL = 0;
 let CAT = 'Todos';
@@ -91,7 +92,9 @@ function salvarJsonStorage(key, val) {
 
 function lerCfgNotif() {
   const c = lerJsonStorage(NOTIF_CFG_KEY, {});
-  return { modo: c.modo === 'todos' ? 'todos' : 'critico', pausaAte: Number(c.pausaAte || 0) };
+  const maxPausa = Date.now() + 24 * 60 * 60 * 1000;
+  const pausa = Math.max(0, Math.min(Number(c.pausaAte || 0) || 0, maxPausa));
+  return { modo: c.modo === 'todos' ? 'todos' : 'critico', pausaAte: pausa };
 }
 
 function salvarCfgNotif(cfg) {
@@ -501,7 +504,7 @@ function desenha() {
   let h = '';
   AL.forEach(a => {
     if (alm & a[0]) {
-      h += '<div class="al ' + (a[2] ? 'c' : 'a') + '"><span>' + (a[2] ? '⚠️' : 'ℹ️') + '</span><span>' + a[1] + '</span></div>';
+      h += '<div class="al ' + (a[2] ? 'c' : 'a') + '"><span>' + (a[2] ? '⚠️' : 'ℹ️') + '</span><span>' + esc(a[1]) + '</span></div>';
     }
   });
   $('als').innerHTML = h;
@@ -515,22 +518,22 @@ function campoHtml(c, p, v) {
   const k = 'f_' + c.id;
   if (c.tipo === 3 || c.tipo === 5) {
     const bloq = (c.tipo === 3 && !p.bomba);
-    return '<label class="sw" id="w_' + c.id + '"><span>' + c.rot +
+    return '<label class="sw" id="w_' + c.id + '"><span>' + esc(c.rot) +
       (bloq ? '<br><small class="mut">Bloqueada para este animal</small>' : '') +
       '</span><input type="checkbox" id="' + k + '" ' + (v[c.id] ? 'checked' : '') + ' ' + (bloq ? 'disabled' : '') + '><span class="tg"></span></label>';
   }
   if (c.tipo === 6) {
     const val = Math.round(v[c.id] || 0);
-    return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + c.rot + '</span><output id="o_' + c.id + '">' + MODOS_LED[val] + '</output></div>' +
+    return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + esc(c.rot) + '</span><output id="o_' + c.id + '">' + esc(MODOS_LED[val] || MODOS_LED[0]) + '</output></div>' +
       '<input type="hidden" id="' + k + '" value="' + val + '">' +
       '<div class="seg" id="seg_' + c.id + '">' +
-      MODOS_LED.map((m, idx) => '<button type="button" class="seg-b' + (idx === val ? ' on' : '') + '" data-v="' + idx + '">' + m + '</button>').join('') +
+      MODOS_LED.map((m, idx) => '<button type="button" class="seg-b' + (idx === val ? ' on' : '') + '" data-v="' + idx + '">' + esc(m) + '</button>').join('') +
       '</div></div>';
   }
   const lo = p.min[c.id], hi = p.max[c.id];
-  return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + c.rot + '</span><output id="o_' + c.id + '"></output></div>' +
+  return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + esc(c.rot) + '</span><output id="o_' + c.id + '"></output></div>' +
     '<input type="range" id="' + k + '" min="' + lo + '" max="' + hi + '" step="' + c.passo + '" value="' + v[c.id] + '" ' + (lo === hi ? 'disabled' : '') + '>' +
-    '<div class="fx"><span>' + fmtOut(c, lo) + '</span><span>faixa permitida' + (lo === hi ? ' (fixo)' : '') + '</span><span>' + fmtOut(c, hi) + '</span></div></div>';
+    '<div class="fx"><span>' + esc(fmtOut(c, lo)) + '</span><span>faixa permitida' + (lo === hi ? ' (fixo)' : '') + '</span><span>' + esc(fmtOut(c, hi)) + '</span></div></div>';
 }
 
 function rot(c) {
@@ -608,7 +611,7 @@ function monta(p, v) {
   const byId = id => C.find(x => x.id === id);
   let h = '';
   GRUPOS.forEach(g => {
-    h += '<div class="grp ' + g[1] + '"><h3>' + g[0] + '</h3>';
+    h += '<div class="grp ' + g[1] + '"><h3>' + esc(g[0]) + '</h3>';
     g[2].forEach(id => { const c = byId(id); if (c) h += campoHtml(c, p, v); });
     h += '</div>';
   });
@@ -643,6 +646,8 @@ async function aplicar() {
   if (!usuarioAtual) return;
   const p = P[SEL];
   const v = lerForm();
+  const foraFaixa = C.find(c => !Number.isFinite(v[c.id]) || v[c.id] < p.min[c.id] - 1e-4 || v[c.id] > p.max[c.id] + 1e-4);
+  if (foraFaixa) { msg('Valor fora da faixa permitida em: ' + foraFaixa.rot, 1); return; }
   const er = checa(v);
   if (er) { msg(er, 1); return; }
 
@@ -657,7 +662,7 @@ async function aplicar() {
   if (p.id === 'custom') t += '\n\nATENÇÃO: modo personalizado, sem as faixas da espécie.';
   if (!confirm(t)) return;
 
-  const ts = Date.now();
+  const ts = Math.max(1, Math.round(Date.now() + serverOffsetMs));
   cmdPendenteTs = ts;
   $('aplicar').disabled = true;
   msg('Enviando alterações… aguardando confirmação do terrário…', 0);
@@ -710,9 +715,12 @@ function fecha() {
 function traduzirErroAuth(code) {
   const mapa = {
     'auth/invalid-email': 'E-mail inválido.',
-    'auth/user-not-found': 'Conta não encontrada.',
-    'auth/wrong-password': 'Senha incorreta.',
+    'auth/user-not-found': 'E-mail ou senha incorretos.',
+    'auth/wrong-password': 'E-mail ou senha incorretos.',
     'auth/invalid-credential': 'E-mail ou senha incorretos.',
+    'auth/invalid-login-credentials': 'E-mail ou senha incorretos.',
+    'auth/user-disabled': 'Esta conta está desativada.',
+    'auth/operation-not-allowed': 'Método de acesso não habilitado.',
     'auth/email-already-in-use': 'Este e-mail já possui uma conta cadastrada.',
     'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
     'auth/too-many-requests': 'Muitas tentativas. Aguarde alguns instantes.',
@@ -732,7 +740,8 @@ function iniciarEscutaUsuario(user) {
 
   if (!formMontado) monta(P[0], P[0].padrao);
 
-  db.ref('.info/serverTimeOffset').on('value', snap => {
+  refOffset = db.ref('.info/serverTimeOffset');
+  refOffset.on('value', snap => {
     serverOffsetMs = snap.val() || 0;
   });
 
@@ -773,9 +782,11 @@ function iniciarEscutaUsuario(user) {
 
 function encerrarSessaoUi() {
   if (refEstado) { refEstado.off(); refEstado = null; }
+  if (refOffset) { refOffset.off(); refOffset = null; }
   clearInterval(timerStatus);
   usuarioAtual = null;
   E = null;
+  SEL = 0;
   formMontado = false;
   cmdPendenteTs = null;
   ultAlarmesNotif = 0;
@@ -785,6 +796,10 @@ function encerrarSessaoUi() {
   $('telaPainel').classList.add('hidden');
   $('btnSair').classList.add('hidden');
   $('telaAuth').classList.remove('hidden');
+  $('authSenha').value = '';
+  $('authConfirma').value = '';
+  $('userBadge').textContent = '';
+  $('emailVincular').textContent = '';
   $('sub').textContent = 'Acesso remoto seguro';
 }
 
@@ -851,9 +866,13 @@ function initApp() {
     if (!email) { authMsg('Digite seu e-mail acima para recuperar a senha.', 1); return; }
     try {
       await auth.sendPasswordResetEmail(email);
-      authMsg('E-mail de redefinição enviado para ' + email + '.', 0);
+      authMsg('Se existir uma conta com esse e-mail, enviaremos um link de redefinição.', 0);
     } catch (err) {
-      authMsg(traduzirErroAuth(err.code), 1);
+      if (err && (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-email')) {
+        authMsg('Se existir uma conta com esse e-mail, enviaremos um link de redefinição.', 0);
+      } else {
+        authMsg(traduzirErroAuth(err.code), 1);
+      }
     }
   };
 
