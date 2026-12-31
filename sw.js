@@ -1,4 +1,4 @@
-const CACHE_NAME = 'terrario-cache-3';
+const CACHE_NAME = 'terrario-cache-6';
 const ASSETS = [
   './',
   './index.html',

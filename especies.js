@@ -199,7 +199,7 @@ const CAMPOS_CFG = [
   },
   {
     "id": "horaDia",
-    "rot": "Horário do Dia",
+    "rot": "Hora de ligar a luz",
     "un": "h",
     "minAbs": 0,
     "maxAbs": 23,
@@ -208,7 +208,7 @@ const CAMPOS_CFG = [
   },
   {
     "id": "horaNoite",
-    "rot": "Horário da Noite",
+    "rot": "Hora de desligar a luz",
     "un": "h",
     "minAbs": 0,
     "maxAbs": 23,
@@ -217,30 +217,12 @@ const CAMPOS_CFG = [
   },
   {
     "id": "usarLedDia",
-    "rot": "Usar LED do Dia",
+    "rot": "Usar a luz",
     "un": "",
     "minAbs": 0,
     "maxAbs": 1,
     "passo": 1,
     "tipo": 5
-  },
-  {
-    "id": "usarLedNoite",
-    "rot": "Usar LED da Noite",
-    "un": "",
-    "minAbs": 0,
-    "maxAbs": 1,
-    "passo": 1,
-    "tipo": 5
-  },
-  {
-    "id": "modoLed",
-    "rot": "Controle dos LEDs",
-    "un": "",
-    "minAbs": 0,
-    "maxAbs": 3,
-    "passo": 1,
-    "tipo": 6
   }
 ];
 
@@ -251,7 +233,7 @@ const PRESETS = [
     "sub": "Ceratophrys",
     "cat": "Anfíbios",
     "emoji": "🐸",
-    "aviso": "Sensor Quente na altura do animal, Sensor Frio no lado frio e Sensor de Subsolo no substrato. Ar típico: 22 a 28 °C, queda noturna ~2,5 °C e 60 a 80 % de umidade.",
+    "aviso": "Sensor Quente na altura do animal, lado frio e Sensor de Subsolo no substrato. Ar típico: 22 a 28 °C, queda noturna ~2,5 °C e 60 a 80 % de umidade.",
     "fontes": "Referência padrão",
     "bomba": true,
     "folgaTemp": 2.0,
@@ -282,8 +264,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 23.0,
@@ -311,8 +291,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 27.0,
@@ -340,8 +318,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -381,8 +357,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 22.0,
@@ -410,8 +384,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 26.0,
@@ -439,8 +411,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -480,8 +450,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 22.5,
@@ -509,8 +477,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 25.5,
@@ -538,8 +504,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -579,8 +543,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 20.0,
@@ -608,8 +570,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 24.0,
@@ -637,8 +597,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -678,8 +636,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 20.5,
@@ -707,8 +663,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 23.5,
@@ -736,8 +690,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -777,8 +729,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 23.0,
@@ -806,8 +756,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 27.0,
@@ -835,8 +783,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -876,8 +822,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 22.0,
@@ -905,8 +849,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 26.0,
@@ -934,8 +876,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -975,8 +915,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 20.0,
@@ -1004,8 +942,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 24.0,
@@ -1033,8 +969,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1074,8 +1008,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 18.0,
@@ -1103,8 +1035,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 22.0,
@@ -1132,8 +1062,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1142,7 +1070,7 @@ const PRESETS = [
     "sub": "Python regius",
     "cat": "Cobras",
     "emoji": "🐍",
-    "aviso": "Precisa de diferença de temperatura entre o Sensor Quente e o Sensor Frio (24–27 °C). Sensor de Subsolo no ponto quente desliga o calor acima de 34 °C (risco de queimadura acima de 35 °C).",
+    "aviso": "Precisa de um lado mais fresco (24–27 °C). Sensor de Subsolo no ponto quente desliga o calor acima de 34 °C (risco de queimadura acima de 35 °C).",
     "fontes": "Merck · Reptile Keeper · Peqaboo",
     "bomba": true,
     "folgaTemp": 1.5,
@@ -1173,8 +1101,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.5,
@@ -1202,8 +1128,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.5,
@@ -1231,8 +1155,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1241,7 +1163,7 @@ const PRESETS = [
     "sub": "Pantherophis guttatus · também serve para kingsnake e milk snake",
     "cat": "Cobras",
     "emoji": "🐍",
-    "aviso": "Sensor Quente no lado quente, Sensor Frio no lado frio (22–26 °C), Sensor de Subsolo na área quente (desliga em 33 °C). Umidade 40 a 60 % (ofereça esconderijo úmido na muda). Bomba vem DESLIGADA.",
+    "aviso": "Sensor Quente no lado quente, lado frio (22–26 °C), Sensor de Subsolo na área quente (desliga em 33 °C). Umidade 40 a 60 % (ofereça esconderijo úmido na muda). Bomba vem DESLIGADA.",
     "fontes": "Merck · Reptile Keeper",
     "bomba": true,
     "folgaTemp": 2.0,
@@ -1272,8 +1194,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 24.0,
@@ -1301,8 +1221,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 28.0,
@@ -1330,8 +1248,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1340,7 +1256,7 @@ const PRESETS = [
     "sub": "Boa constrictor",
     "cat": "Cobras",
     "emoji": "🐍",
-    "aviso": "Floresta úmida. Umidade padrão 65 a 75 %. Sensor Quente no lado quente, Sensor Frio no lado frio (24–27 °C) e Sensor de Subsolo na área quente (desliga em 35 °C). Recinto grande e ventilado.",
+    "aviso": "Floresta úmida. Umidade padrão 65 a 75 %. Sensor Quente no lado quente, lado frio (24–27 °C) e Sensor de Subsolo na área quente (desliga em 35 °C). Recinto grande e ventilado.",
     "fontes": "Merck · Reptile Keeper",
     "bomba": true,
     "folgaTemp": 2.0,
@@ -1371,8 +1287,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.0,
@@ -1400,8 +1314,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 30.0,
@@ -1429,8 +1341,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1470,8 +1380,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 25.0,
@@ -1499,8 +1407,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.0,
@@ -1528,8 +1434,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1538,7 +1442,7 @@ const PRESETS = [
     "sub": "Morelia spilota",
     "cat": "Cobras",
     "emoji": "🐍",
-    "aviso": "Sensor Quente no lado quente, Sensor Frio no lado frio (24–27 °C) e Sensor de Subsolo no ponto quente (32 a 35 °C; desliga em 35,5 °C). Umidade 50 a 70 %.",
+    "aviso": "Sensor Quente no lado quente, lado frio (24–27 °C) e Sensor de Subsolo no ponto quente (32 a 35 °C; desliga em 35,5 °C). Umidade 50 a 70 %.",
     "fontes": "Reptile Keeper",
     "bomba": true,
     "folgaTemp": 1.5,
@@ -1569,8 +1473,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.5,
@@ -1598,8 +1500,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.5,
@@ -1627,8 +1527,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1668,8 +1566,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 25.0,
@@ -1697,8 +1593,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.0,
@@ -1726,8 +1620,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1767,8 +1659,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 25.0,
@@ -1796,8 +1686,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.0,
@@ -1825,8 +1713,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1866,8 +1752,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.5,
@@ -1895,8 +1779,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.5,
@@ -1924,8 +1806,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -1965,8 +1845,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.5,
@@ -1994,8 +1872,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.5,
@@ -2023,8 +1899,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2064,8 +1938,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 21.5,
@@ -2093,8 +1965,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 24.5,
@@ -2122,8 +1992,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2163,8 +2031,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 28.5,
@@ -2192,8 +2058,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 31.5,
@@ -2221,8 +2085,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2262,8 +2124,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 28.5,
@@ -2291,8 +2151,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 31.5,
@@ -2320,8 +2178,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2361,8 +2217,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 26.0,
@@ -2390,8 +2244,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 30.0,
@@ -2419,8 +2271,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2460,8 +2310,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 28.5,
@@ -2489,8 +2337,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 31.5,
@@ -2518,8 +2364,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2559,8 +2403,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 25.0,
@@ -2588,8 +2430,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 29.0,
@@ -2617,8 +2457,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2658,8 +2496,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 24.0,
@@ -2687,8 +2523,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 28.0,
@@ -2716,8 +2550,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   },
   {
@@ -2726,7 +2558,7 @@ const PRESETS = [
     "sub": "Você define tudo",
     "cat": "Avançado",
     "emoji": "🛠️",
-    "aviso": "Sem limites fixos de espécie: valem apenas os limites máximos de segurança do sistema. Você pode ajustar todos os sensores, bomba, cooler e LEDs livremente.",
+    "aviso": "Sem limites fixos de espécie: valem apenas os limites máximos de segurança do sistema. Você pode ajustar todos os sensores, bomba, cooler e luz livremente.",
     "fontes": "—",
     "bomba": true,
     "folgaTemp": 100.0,
@@ -2757,8 +2589,6 @@ const PRESETS = [
       "horaDia": 7,
       "horaNoite": 19,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 0
     },
     "min": {
       "tempLigar": 12,
@@ -2786,8 +2616,6 @@ const PRESETS = [
       "horaDia": 0,
       "horaNoite": 0,
       "usarLedDia": 0,
-      "usarLedNoite": 0,
-      "modoLed": 0
     },
     "max": {
       "tempLigar": 34,
@@ -2815,8 +2643,6 @@ const PRESETS = [
       "horaDia": 23,
       "horaNoite": 23,
       "usarLedDia": 1,
-      "usarLedNoite": 1,
-      "modoLed": 3
     }
   }
 ];

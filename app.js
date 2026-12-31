@@ -6,12 +6,11 @@ const n1 = v => Number.isInteger(v) ? String(v) : Number(v).toFixed(1);
 const C = CAMPOS_CFG;
 const P = PRESETS;
 
-const MODOS_LED = ['Automático', 'Só Luz Dia', 'Só Luz Noite', 'Apagados'];
 const GRUPOS = [
   ['🌡️ Temperatura e Subsolo', 'temp', ['tempLigar', 'tempDesligar', 'tempAlarmeBaixa', 'tempAlarmeAlta', 'usarSonda', 'tempSondaMax', 'quedaNoturna']],
   ['💧 Umidade', 'umid', ['usarBomba', 'umidLigar', 'umidParar', 'umidAlarmeBaixa', 'umidAlarmeAlta']],
   ['🌀 Cooler (Ventilação)', 'cool', ['usarCooler', 'tempCoolerLigar', 'coolerPorUmid']],
-  ['☀️ Ciclo Dia/Noite e LEDs', 'ciclo', ['horaDia', 'horaNoite', 'fusoHorario', 'usarLedDia', 'usarLedNoite', 'modoLed']]
+  ['☀️ Luz e horários', 'ciclo', ['horaDia', 'horaNoite', 'fusoHorario', 'usarLedDia']]
 ];
 const ADV_IDS    = ['lampadaMaxMin', 'lampadaDescansoMin', 'bombaPulsoS', 'bombaIntervaloMin', 'bombaMaxHora', 'bombaMaxDiaS'];
 const BOMBA_IDS  = ['umidLigar', 'umidParar', 'bombaPulsoS', 'bombaIntervaloMin', 'bombaMaxHora', 'bombaMaxDiaS'];
@@ -26,7 +25,6 @@ const AL = [
   [32,   'Umidade alta', 0],
   [64,   'A lâmpada atingiu o tempo máximo e o terrário ainda está frio', 0],
   [128,  'Configuração inválida — equipamentos desligados por segurança', 1],
-  [256,  'Sensor Frio sem leitura — usando só o Sensor Quente', 0],
   [512,  'Sensor de Subsolo sem leitura', 0],
   [1024, 'Sensor de Subsolo muito quente — aquecimento desligado!', 1]
 ];
@@ -413,11 +411,10 @@ function desenha() {
   const tAlB  = Math.max(6, c.tempAlarmeBaixa - queda);
 
   const dht1Ok = E.dht1Ok !== undefined ? !!E.dht1Ok : (t != null);
-  const dht2Ok = !!E.dht2Ok;
   const sondaOk = !!E.sondaOk;
 
   $('trot').textContent = '🌡️ Temp. Quente' + (E.ntpOk && E.ehNoite ? ' (Noite)' : '');
-  $('urot').textContent = (dht1Ok && dht2Ok) ? '💧 Umidade média' : (dht1Ok ? '💧 Umidade (Sensor Quente)' : (dht2Ok ? '💧 Umidade (Sensor Frio)' : '💧 Umidade'));
+  $('urot').textContent='💧 Umidade';
 
   gauge('t', t, estT(t, tAlB, tLig, tDes, c.tempAlarmeAlta),
     medidor(t, [[tAlB, 'bad'], [tLig, 'warn'], [tDes, 'ok'], [c.tempAlarmeAlta, 'warn'], [c.tempAlarmeAlta + 3, 'bad']], tAlB - 3, c.tempAlarmeAlta + 3),
@@ -431,23 +428,14 @@ function desenha() {
 
   const tQ = E.tempQuente != null ? Number(E.tempQuente) : t;
   const uQ = E.umidQuente != null ? Number(E.umidQuente) : u;
-  const tF = E.tempFria != null ? Number(E.tempFria) : null;
-  const uF = E.umidFria != null ? Number(E.umidFria) : null;
   const tS = E.tempSonda != null ? Number(E.tempSonda) : null;
-  const grad = E.gradiente != null ? Number(E.gradiente) : (dht1Ok && dht2Ok && tQ != null && tF != null ? (tQ - tF) : null);
   const sHot = sondaOk && tS != null && tS >= c.tempSondaMax;
-  const gTxt = grad != null ? ('Dif. ' + (grad >= 0 ? '+' : '') + grad.toFixed(1) + ' °C') : 'sem diferença';
 
   $('sensores').innerHTML =
     '<div class="scard' + (dht1Ok ? '' : ' bad') + '">' +
       '<div class="st">🔥 Sensor Quente</div>' +
       '<div class="sv">' + (dht1Ok && tQ != null ? (tQ.toFixed(1) + ' °C') : 'Falha') + '</div>' +
       '<div class="ss">' + (dht1Ok && uQ != null ? ('Umid ' + uQ.toFixed(0) + '%') : 'Sensor principal') + '</div>' +
-    '</div>' +
-    '<div class="scard' + (dht2Ok ? '' : ' warn') + '">' +
-      '<div class="st">❄️ Sensor Frio</div>' +
-      '<div class="sv">' + (dht2Ok && tF != null ? (tF.toFixed(1) + ' °C') : 'Falha') + '</div>' +
-      '<div class="ss">' + (dht2Ok && uF != null ? ('Umid ' + uF.toFixed(0) + '% · ' + gTxt) : 'Usando só o Quente') + '</div>' +
     '</div>' +
     '<div class="scard' + (sHot ? ' bad' : ((!sondaOk && c.usarSonda) ? ' warn' : '')) + '">' +
       '<div class="st">🌡️ Sensor de Subsolo</div>' +
@@ -478,7 +466,7 @@ function desenha() {
     const distTxt = E.nivelDistCm != null ? ('Distância: ' + Number(E.nivelDistCm).toFixed(1).replace('.', ',') + ' cm · ') : '';
     tSub = distTxt + (E.bomba ? 'Borrifando agora' : 'Mínimo seguro: 10%');
   } else if (nOk === false) {
-tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Verifique o sensor de nível — bomba bloqueada';
+    tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Confira o US-100 nos pinos 32 e 35';
   } else if (E.reservatorio !== false) {
     tCls = 'ok'; tAlt = 75; tEst = 'Nível ok'; tEstCls = 'ok';
   }
@@ -497,8 +485,7 @@ tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Ve
     '<span class="chip' + (E.lampada ? ' on' : '') + '">' + (E.lampada ? '🔆' : '💡') + ' Lâmpada ' + (E.lampada ? 'ligada' : 'desligada') + '</span>' +
     '<span class="chip' + (E.bomba ? ' wet' : '') + '">💧 Bomba ' + (E.bomba ? 'ligada' : (c.usarBomba ? 'desligada' : 'não usada')) + '</span>' +
     '<span class="chip' + (E.cooler ? ' cool' : '') + '">🌀 Cooler ' + (E.cooler ? 'ligado' : (c.usarCooler ? 'desligado' : 'desativado')) + '</span>' +
-    '<span class="chip' + (E.ledDia ? ' day' : '') + '">☀️ LED Dia ' + (E.ledDia ? 'ligado' : (c.usarLedDia ? 'desligado' : 'desativado')) + '</span>' +
-    '<span class="chip' + (E.ledNoite ? ' night' : '') + '">🌙 LED Noite ' + (E.ledNoite ? 'ligado' : (c.usarLedNoite ? 'desligado' : 'desativado')) + '</span>';
+    '<span class="chip' + (E.ledDia ? ' day' : '') + '">💡 Luz ' + (E.ledDia ? 'ligada' : (c.usarLedDia ? 'desligada' : 'desativada')) + '</span>';
 
   const alm = Number(E.alarmes || 0);
   let h = '';
@@ -510,8 +497,7 @@ tCls = 'bad'; tEst = 'Sensor de nível sem leitura'; tEstCls = 'bad'; tSub = 'Ve
   $('als').innerHTML = h;
   verificarAlertasNotif(alm);
 
-  $('rodape').textContent = 'Bomba hoje: ' + (E.bombaHojeS || 0) + ' s · borrifadas/h: ' + (E.pulsosHora || 0) +
-    ' · LEDs: ' + (MODOS_LED[Math.round(c.modoLed || 0)] || 'Automático');
+  $('rodape').textContent = 'Bomba hoje: ' + (E.bombaHojeS || 0) + ' s · borrifadas/h: ' + (E.pulsosHora || 0);
 }
 
 function campoHtml(c, p, v) {
@@ -522,14 +508,6 @@ function campoHtml(c, p, v) {
       (bloq ? '<br><small class="mut">Bloqueada para este animal</small>' : '') +
       '</span><input type="checkbox" id="' + k + '" ' + (v[c.id] ? 'checked' : '') + ' ' + (bloq ? 'disabled' : '') + '><span class="tg"></span></label>';
   }
-  if (c.tipo === 6) {
-    const val = Math.round(v[c.id] || 0);
-    return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + esc(c.rot) + '</span><output id="o_' + c.id + '">' + esc(MODOS_LED[val] || MODOS_LED[0]) + '</output></div>' +
-      '<input type="hidden" id="' + k + '" value="' + val + '">' +
-      '<div class="seg" id="seg_' + c.id + '">' +
-      MODOS_LED.map((m, idx) => '<button type="button" class="seg-b' + (idx === val ? ' on' : '') + '" data-v="' + idx + '">' + esc(m) + '</button>').join('') +
-      '</div></div>';
-  }
   const lo = p.min[c.id], hi = p.max[c.id];
   return '<div class="campo" id="w_' + c.id + '"><div class="l"><span>' + esc(c.rot) + '</span><output id="o_' + c.id + '"></output></div>' +
     '<input type="range" id="' + k + '" min="' + lo + '" max="' + hi + '" step="' + c.passo + '" value="' + v[c.id] + '" ' + (lo === hi ? 'disabled' : '') + '>' +
@@ -538,12 +516,6 @@ function campoHtml(c, p, v) {
 
 function rot(c) {
   if (c.tipo === 3 || c.tipo === 5) return;
-  if (c.tipo === 6) {
-    const val = Math.round(+$('f_' + c.id).value || 0);
-    $('o_' + c.id).textContent = MODOS_LED[val] || MODOS_LED[0];
-    document.querySelectorAll('#seg_' + c.id + ' .seg-b').forEach(b => b.classList.toggle('on', +b.dataset.v === val));
-    return;
-  }
   const e = $('f_' + c.id), lo = +e.min, hi = +e.max;
   $('o_' + c.id).textContent = fmtOut(c, e.value);
   e.style.setProperty('--p', (hi > lo ? (e.value - lo) / (hi - lo) * 100 : 100) + '%');
@@ -621,16 +593,7 @@ function monta(p, v) {
 
   $('campos').innerHTML = h;
   C.forEach(c => {
-    if (c.tipo === 6) {
-      $('seg_' + c.id).onclick = e => {
-        const b = e.target.closest('.seg-b');
-        if (!b) return;
-        $('f_' + c.id).value = b.dataset.v;
-        atualizaForm();
-      };
-    } else {
-      $('f_' + c.id).oninput = atualizaForm;
-    }
+    $('f_' + c.id).oninput = atualizaForm;
   });
   formMontado = true;
   atualizaForm();
