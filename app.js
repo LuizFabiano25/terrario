@@ -7,9 +7,9 @@ const C = CAMPOS_CFG;
 const P = PRESETS;
 
 const GRUPOS = [
-  ['🌡️ Temperatura e Subsolo', 'temp', ['tempLigar', 'tempDesligar', 'tempAlarmeBaixa', 'tempAlarmeAlta', 'usarSonda', 'tempSondaMax', 'quedaNoturna']],
+  ['🌡️ Temperatura', 'temp', ['tempLigar', 'tempDesligar', 'tempAlarmeBaixa', 'tempAlarmeAlta', 'usarSonda', 'tempSondaMax', 'quedaNoturna']],
   ['💧 Umidade', 'umid', ['usarBomba', 'umidLigar', 'umidParar', 'umidAlarmeBaixa', 'umidAlarmeAlta']],
-  ['🌀 Cooler (Ventilação)', 'cool', ['usarCooler', 'tempCoolerLigar', 'coolerPorUmid']],
+  ['🌀 Ventilação', 'cool', ['usarCooler', 'tempCoolerLigar', 'coolerPorUmid']],
   ['☀️ Luz e horários', 'ciclo', ['horaDia', 'horaNoite', 'fusoHorario', 'usarLedDia']]
 ];
 const ADV_IDS    = ['lampadaMaxMin', 'lampadaDescansoMin', 'bombaPulsoS', 'bombaIntervaloMin', 'bombaMaxHora', 'bombaMaxDiaS'];
@@ -17,16 +17,16 @@ const BOMBA_IDS  = ['umidLigar', 'umidParar', 'bombaPulsoS', 'bombaIntervaloMin'
 const COOLER_IDS = ['tempCoolerLigar', 'coolerPorUmid'];
 
 const AL = [
-  [1,    'Sensor Quente sem leitura — aquecimento desligado', 1],
-  [2,    'Temperatura do ar ALTA', 1],
-  [4,    'Temperatura do ar BAIXA', 1],
-  [8,    'Reservatório de água baixo ou vazio', 0],
+  [1,    'Sensor de ar sem leitura: aquecimento desligado', 1],
+  [2,    'Ar quente demais', 1],
+  [4,    'Ar frio demais', 1],
+  [8,    'Pouca água no reservatório', 0],
   [16,   'Umidade baixa', 0],
   [32,   'Umidade alta', 0],
-  [64,   'A lâmpada atingiu o tempo máximo e o terrário ainda está frio', 0],
-  [128,  'Configuração inválida — equipamentos desligados por segurança', 1],
-  [512,  'Sensor de Subsolo sem leitura', 0],
-  [1024, 'Sensor de Subsolo muito quente — aquecimento desligado!', 1]
+  [64,   'Aquecimento no tempo máximo e o ar ainda está frio', 0],
+  [128,  'Configuração inválida: tudo desligado', 1],
+  [512,  'Sensor de chão sem leitura', 0],
+  [1024, 'Chão quente demais: aquecimento desligado', 1]
 ];
 
 const ESP_OFFLINE_MS = 35000;
@@ -413,7 +413,7 @@ function desenha() {
   const dht1Ok = E.dht1Ok !== undefined ? !!E.dht1Ok : (t != null);
   const sondaOk = !!E.sondaOk;
 
-  $('trot').textContent = '🌡️ Temp. Quente' + (E.ntpOk && E.ehNoite ? ' (Noite)' : '');
+  $('trot').textContent = '🌡️ Temperatura do Ar' + (E.ntpOk && E.ehNoite ? ' (Noite)' : '');
   $('urot').textContent='💧 Umidade';
 
   gauge('t', t, estT(t, tAlB, tLig, tDes, c.tempAlarmeAlta),
@@ -433,12 +433,12 @@ function desenha() {
 
   $('sensores').innerHTML =
     '<div class="scard' + (dht1Ok ? '' : ' bad') + '">' +
-      '<div class="st">🔥 Sensor Quente</div>' +
+      '<div class="st">🌡️ Sensor de Ar</div>' +
       '<div class="sv">' + (dht1Ok && tQ != null ? (tQ.toFixed(1) + ' °C') : 'Falha') + '</div>' +
       '<div class="ss">' + (dht1Ok && uQ != null ? ('Umid ' + uQ.toFixed(0) + '%') : 'Sensor principal') + '</div>' +
     '</div>' +
     '<div class="scard' + (sHot ? ' bad' : ((!sondaOk && c.usarSonda) ? ' warn' : '')) + '">' +
-      '<div class="st">🌡️ Sensor de Subsolo</div>' +
+      '<div class="st">🪨 Sensor de Chão</div>' +
       '<div class="sv">' + (sondaOk && tS != null ? (tS.toFixed(1) + ' °C') : (c.usarSonda ? 'Falha' : 'Desativado')) + '</div>' +
       '<div class="ss">' + (sHot ? 'SUPERAQUECIDO!' : ('limite ' + n1(c.tempSondaMax) + ' °C')) + '</div>' +
     '</div>';
@@ -482,10 +482,10 @@ function desenha() {
   $('tankSub').textContent = tSub;
 
   $('chips').innerHTML =
-    '<span class="chip' + (E.lampada ? ' on' : '') + '">' + (E.lampada ? '🔆' : '💡') + ' Lâmpada ' + (E.lampada ? 'ligada' : 'desligada') + '</span>' +
-    '<span class="chip' + (E.bomba ? ' wet' : '') + '">💧 Bomba ' + (E.bomba ? 'ligada' : (c.usarBomba ? 'desligada' : 'não usada')) + '</span>' +
-    '<span class="chip' + (E.cooler ? ' cool' : '') + '">🌀 Cooler ' + (E.cooler ? 'ligado' : (c.usarCooler ? 'desligado' : 'desativado')) + '</span>' +
-    '<span class="chip' + (E.ledDia ? ' day' : '') + '">💡 Luz ' + (E.ledDia ? 'ligada' : (c.usarLedDia ? 'desligada' : 'desativada')) + '</span>';
+    '<span class="chip' + (E.lampada ? ' on' : '') + '">' + '🔥 Aquecimento ' + (E.lampada ? 'ligado' : 'desligado') + '</span>' +
+    '<span class="chip' + (E.bomba ? ' wet' : '') + '">💧 Bomba ' + (E.bomba ? 'ligada' : (c.usarBomba ? 'desligada' : 'desativada')) + '</span>' +
+    '<span class="chip' + (E.cooler ? ' cool' : '') + '">🌀 Ventilação ' + (E.cooler ? 'ligada' : (c.usarCooler ? 'desligada' : 'desativada')) + '</span>' +
+    '<span class="chip' + (E.ledDia ? ' day' : '') + '">☀️ Iluminação ' + (E.ledDia ? 'ligada' : (c.usarLedDia ? 'desligada' : 'desativada')) + '</span>';
 
   const alm = Number(E.alarmes || 0);
   let h = '';
@@ -532,12 +532,12 @@ function lerForm() {
 
 function checa(v) {
   const r = [
-    [v.tempAlarmeBaixa + 1 > v.tempLigar,      'O alarme de frio precisa ficar pelo menos 1 °C abaixo do ponto que liga a lâmpada.'],
-    [v.tempLigar + 1 > v.tempDesligar,         'A lâmpada precisa ligar pelo menos 1 °C abaixo do ponto em que desliga.'],
-    [v.tempDesligar - v.tempLigar > 6,         'Diferença entre ligar e desligar a lâmpada grande demais (máximo 6 °C).'],
-    [v.tempDesligar + 1 > v.tempAlarmeAlta,    'O alarme de calor precisa ficar pelo menos 1 °C acima do ponto que desliga a lâmpada.'],
-    [v.tempSondaMax < v.tempDesligar + 1,      'O limite máximo do Sensor de Subsolo precisa ficar pelo menos 1 °C acima do ponto que desliga a lâmpada.'],
-    [v.tempCoolerLigar < v.tempDesligar + 0.5, 'O cooler precisa ligar pelo menos 0,5 °C acima do ponto em que a lâmpada desliga.'],
+    [v.tempAlarmeBaixa + 1 > v.tempLigar,      'O alarme de frio precisa ficar pelo menos 1 °C abaixo do ponto que liga o aquecimento.'],
+    [v.tempLigar + 1 > v.tempDesligar,         'O aquecimento precisa ligar pelo menos 1 °C abaixo do ponto em que desliga.'],
+    [v.tempDesligar - v.tempLigar > 6,         'Diferença entre ligar e desligar o aquecimento grande demais (máximo 6 °C).'],
+    [v.tempDesligar + 1 > v.tempAlarmeAlta,    'O alarme de calor precisa ficar pelo menos 1 °C acima do ponto que desliga o aquecimento.'],
+    [v.tempSondaMax < v.tempDesligar + 1,      'O limite máximo do Sensor de Chão precisa ficar pelo menos 1 °C acima do ponto que desliga o aquecimento.'],
+    [v.tempCoolerLigar < v.tempDesligar + 0.5, 'A ventilação precisa ligar pelo menos 0,5 °C acima do ponto em que o aquecimento desliga.'],
     [v.umidAlarmeBaixa + 3 > v.umidLigar,      'O alarme de ar seco precisa ficar pelo menos 3 % abaixo do ponto que liga a bomba.'],
     [v.umidLigar + 3 > v.umidParar,            'A bomba precisa ligar pelo menos 3 % abaixo do ponto em que para.'],
     [v.umidParar + 3 > v.umidAlarmeAlta,       'O alarme de umidade alta precisa ficar pelo menos 3 % acima do ponto que para a bomba.'],
@@ -574,7 +574,7 @@ function monta(p, v) {
   $('ficha').innerHTML =
     '<div><small>Ar ideal</small><b>' + n1(d.tempLigar) + '–' + n1(d.tempDesligar) + ' °C</b></div>' +
     '<div><small>Umidade</small><b>' + d.umidLigar + '–' + d.umidParar + ' %</b></div>' +
-    '<div><small>Subsolo máx.</small><b>' + n1(d.tempSondaMax) + ' °C</b></div>' +
+    '<div><small>Chão máx.</small><b>' + n1(d.tempSondaMax) + ' °C</b></div>' +
     '<div><small>Bomba</small><b id="fichaBomba">' + (isCustom ? (v.usarBomba ? 'Permitida' : 'Bloqueada') : (p.bomba ? 'Permitida' : 'Bloqueada')) + '</b></div>';
   $('aviso').textContent = p.aviso;
   $('note').className = 'note' + (isCustom ? ' warn' : '');
